@@ -1,0 +1,5 @@
+* [Login](https://github.com/PredixDev/predix-cli/wiki#login-without-having-to-remember-endpoints)
+* [Bash Autocomplete](https://github.com/PredixDev/predix-cli/wiki#context-based-autocomplete-for-cf-commands-and-arguments)
+* [Create service](https://github.com/PredixDev/predix-cli/wiki#simplified-create-service)
+* [Service info](https://github.com/PredixDev/predix-cli/wiki#lookup-service-info)
+* [UAA CLI](https://github.com/PredixDev/predix-cli/wiki#uaa-cli)
