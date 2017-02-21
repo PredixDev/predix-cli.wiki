@@ -1,7 +1,10 @@
+# Introduction to the Predix CLI - Beta release
+The Predix CLI is a wrapper over the CF CLI. It's intended to augment the CF CLI and simplify the common tasks a user performs on the Predix Cloud. We looked at the common pain points for the users and designed some commands to simplify those tasks. Let's just dive into the details of these commands.
+
 ## What does it do?
 
 ### Login without having to remember endpoints
-You don't have to search/remember the different endpoint URLs when logging in
+When logging into the Predix Cloud you don't have to search/remember the different endpoint URLs. The `predix login` command prompts you the different PoPs and you just choose one of those
 ![](https://github.com/PredixDev/predix-cli/raw/gh-pages/predix_login.gif)
 ![](https://github.com/PredixDev/predix-cli/raw/gh-pages/px_login.gif)
 
