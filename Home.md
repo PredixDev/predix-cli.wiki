@@ -9,7 +9,9 @@ When logging into the Predix Cloud you don't have to search/remember the differe
 ![](https://github.com/PredixDev/predix-cli/raw/gh-pages/px_login.gif)
 
 ### Context based autocomplete for CF commands and arguments
-Don't remember the exact name of the app or the service instance? No worries, the CLI provides context sensitive autocomplete based on the command and arguments. It can look up orgs, spaces, apps, service instances, services, service plans
+The Cloud Foundry CLI has a lot of functionality but most of the times users don't remember the order of the arguments or even what they named their apps or service instances.
+The Predix CLI provides context sensitive autocomplete based on the command and arguments. It can look up orgs, spaces, apps, service instances, services, service plans, etc.
+So if you were trying to create a new service instance you can lookup the different services and their plans while typing the command itself.
 ![](https://github.com/PredixDev/predix-cli/raw/gh-pages/predix_autocomplete.gif)
 
 ### Simplified create-service
