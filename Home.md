@@ -8,7 +8,7 @@ When logging into the Predix Cloud you don't have to search/remember the differe
 ![](https://github.com/PredixDev/predix-cli/raw/gh-pages/predix_login.gif)
 ![](https://github.com/PredixDev/predix-cli/raw/gh-pages/px_login.gif)
 
-### Context based autocomplete for CF commands and arguments
+### Context based autocomplete for Predix CLI & CF CLI commands and arguments
 The Cloud Foundry CLI has a lot of functionality but most of the times users don't remember the order of the arguments or even what they named their apps or service instances.
 The Predix CLI provides context sensitive autocomplete based on the command and arguments. It can look up orgs, spaces, apps, service instances, services, service plans, etc.
 So if you were trying to create a new service instance you can lookup the different services and their plans while typing the command itself.
@@ -36,29 +36,36 @@ OPTIONS:
 ```
 
 ### Lookup service info
-The `predix service-info` command looks up the VCAP services info for Predix service instances and presents it in a standardized format. Under the hood, it create an app, binds the service, looks up the info, then removes the binding and the app and presents the info in the standard format
+The `predix service-info` command looks up the credentials from the VCAP services info for Predix service instances and presents it in a standardized format. You specify the name of the app and the service instance and it looks up the binding and prints out the credentials from the binding info.
 
 ```
 NAME:
-   px service-info - List info for a service instance
+   predix service-info - List info for a service instance
 USAGE:
-   px service-info SERVICE_INSTANCE
+   predix service-info APP_NAME SERVICE_INSTANCE
 
 EXAMPLES:
-Predix UAA:
+predix service-info sample-app sample-uaa
 {
-  "http-header-name": ...,
-  "http-header-value": ...,
   "issuerId": ...,
-  "uri": ...
+  "subdomain": ...,
+  "uri": ...,
+  "zone": {
+    "http-header-name": ...,
+    "http-header-value": ...
+  }
 }
 
-Predix Asset:
+predix service-info sample-app sample-asset
 {
-  "http-header-name": ...,
-  "http-header-value": ...,
-  "token-scopes": ...,
-  "uri": ...
+  "instanceId": ...,
+  "scriptEngine_uri": ...,
+  "uri": ...,
+  "zone": {
+    "http-header-name": ...,
+    "http-header-value": ...,
+    "oauth-scope": ...
+  }
 }
 ```
 
@@ -67,13 +74,15 @@ The Predix CLI supports the typical UAAC commands to manage clients and users bu
 
 ```
 NAME:
-   predix uaa login - Login and target the specified Predix UAA instance
+   predix uaa - Manage Predix UAA instance
 USAGE:
-   predix uaa login [command options] UAA_INSTANCE CLIENT_ID [USERNAME]
-OPTIONS:
-   --ca-cert file                    Use the given CA certificate file to validate the target's SSL certificate
-   --skip-ssl-validation             Do not attempt to validate the target's SSL certificate
-   --secret secret, -s secret        secret for the client
-   --scope scopes                    comma separated list of scopes to request
-   --password password, -p password  User password
-``` 
+   predix uaa command [command options] [arguments...]
+COMMANDS:
+     login, l    Login and target the specified Predix UAA instance
+     target, t   Set or view the targeted Predix UAA instance and context
+     targets     Display all Predix UAA targets and contexts
+     clients     List client registrations on the targeted Predix UAA instance
+     client, cl  Manage clients registered with the targeted Predix UAA instance
+     users       List user accounts on the targeted Predix UAA instance
+     user, u     Manage user accounts on the targeted Predix UAA instance
+```
