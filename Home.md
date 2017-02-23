@@ -6,7 +6,6 @@ The Predix CLI is a wrapper over the CF CLI. It's intended to augment the CF CLI
 ### Login without having to remember endpoints
 When logging into the Predix Cloud you don't have to search/remember the different endpoint URLs. The `predix login` command prompts you the different PoPs and you just choose one of those
 ![](https://github.com/PredixDev/predix-cli/raw/gh-pages/predix_login.gif)
-![](https://github.com/PredixDev/predix-cli/raw/gh-pages/px_login.gif)
 
 ### Context based autocomplete for Predix CLI & CF CLI commands and arguments
 The Cloud Foundry CLI has a lot of functionality but most of the times users don't remember the order of the arguments or even what they named their apps or service instances.
